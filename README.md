@@ -1,3 +1,36 @@
+# Notes Management System (Full-Stack Developer Assignment)
+
+A fully featured, responsive, and visually stunning Notes Management application built using Express, Prisma/SQLite, and React. This project demonstrates full-stack software development skills, clean coding standards, robust error handling, and session management.
+
+---
+
+## 📂 Project Structure
+
+```text
+fullstacktask/
+├── core/
+│   └── buggy-code/
+│       └── debugging-assignment.js  <-- Part 1: Debugged mandatory core file
+├── backend/                         <-- Part 2: Notes API (Express & Prisma)
+│   ├── src/
+│   │   ├── controllers/             <-- MVC Controllers (Note & User operations)
+│   │   └── routes/                  <-- API route mappings
+│   ├── prisma/                      <-- Database schemas & configs
+│   ├── dev.db                       <-- SQLite Database file
+│   └── index.js                     <-- Backend server entry point
+└── frontend/                        <-- Part 3: UI Client (Vite, React 19, Vanilla CSS)
+    └── src/
+        ├── components/
+        │   ├── auth/                <-- Authentication components (Login & Signup)
+        │   ├── dashboard/           <-- Sidebar, NoteCard, and NoteForm editor panels
+        │   └── ui/                  <-- Reusable layout components (Button, Input)
+        ├── api.js                   <-- Backend client API calls
+        ├── App.jsx                  <-- Main layout routing & state manager
+        └── index.css                <-- Premium glassmorphic design system
+
+
+
+
 # Trainee Developer Assignment
 
 ## Overview
