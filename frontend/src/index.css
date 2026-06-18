@@ -1,0 +1,781 @@
+/* ==========================================
+   1. Design System & CSS Variables
+   ========================================== */
+:root {
+  --primary: #6366f1;         /* Indigo primary color */
+  --primary-hover: #4f46e5;
+  --bg: #f8fafc;              /* Soft light gray background */
+  --card-bg: rgba(255, 255, 255, 0.75); /* Translucent white for glassmorphism */
+  --text: #334155;            /* Slate gray for text */
+  --text-light: #64748b;      /* Muted gray for labels */
+  --border: rgba(226, 232, 240, 0.8);
+  --error: #ef4444;           /* Warm red for errors */
+  --shadow: 0 10px 30px rgba(99, 102, 241, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --radius: 16px;
+  --font: 'Outfit', 'Inter', system-ui, sans-serif;
+  
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Dark Mode Color Palette overrides */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f172a;            /* Midnight blue-gray background */
+    --card-bg: rgba(30, 41, 59, 0.7); /* Translucent dark slate */
+    --text: #f1f5f9;
+    --text-light: #94a3b8;
+    --border: rgba(51, 65, 85, 0.5);
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  }
+}
+
+/* ==========================================
+   2. Reset & Layout Basics (Fullscreen Grid)
+   ========================================== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--text);
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow-x: hidden;
+  
+  /* 🎨 Premium background gradient to show off the glass blur */
+  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+              radial-gradient(circle at 90% 80%, rgba(168, 85, 247, 0.08) 0%, transparent 40%),
+              var(--bg);
+}
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+/* ==========================================
+   3. Auth Screen Components (Login/Register Card)
+   ========================================== */
+.app-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 100vh; /* Takes full viewport height */
+}
+
+.auth-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px); /* Glassmorphism blur effect */
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  animation: fadeIn 0.4s ease-out;
+}
+
+.auth-card h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.auth-card p {
+  color: var(--text-light);
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+/* ==========================================
+   4. Reusable Input Styles
+   ========================================== */
+.input-group {
+  text-align: left;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.input-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.input-field {
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.input-field:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* ==========================================
+   5. Reusable Button Styles
+   ========================================== */
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px 24px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--primary);
+  padding: 0;
+  display: inline;
+  width: auto;
+  font-size: inherit;
+  font-weight: 700;
+}
+
+.btn-link:hover {
+  text-decoration: underline;
+  color: var(--primary-hover);
+}
+
+/* ==========================================
+   6. Error & Footer Styling
+   ========================================== */
+.error-message {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.auth-footer {
+  margin-top: 24px;
+  font-size: 14px;
+  color: var(--text-light);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================
+   7. 📱 Mobile Responsiveness Media Queries
+   ========================================== */
+@media (max-width: 480px) {
+  body {
+    align-items: flex-start; /* Prevents layout clipping on tiny screen heights */
+    padding: 20px 10px;
+  }
+
+  .app-container {
+    min-height: auto;
+    margin-top: 20px;
+  }
+
+  .auth-card {
+    padding: 28px 20px; /* Reduced padding so contents fit perfectly on small screens */
+    border-radius: 12px;
+  }
+
+  .auth-card h2 {
+    font-size: 24px;
+  }
+
+  .auth-card p {
+    font-size: 14px;
+    margin-bottom: 18px;
+  }
+
+  .input-field {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+  
+  .btn {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+/* ==========================================
+   8. Utility Helper Classes (For Flex/Layouts)
+   ========================================== */
+.flex {
+  display: flex;
+}
+.items-center {
+  align-items: center;
+}
+.gap-2 {
+  gap: 8px;
+}
+.flex-grow {
+  flex-grow: 1;
+}
+.w-full {
+  width: 100%;
+}
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================
+   9. Dashboard Layout (Glassmorphic Container)
+   ========================================== */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  width: 100%;
+  max-width: 1200px;
+  height: 85vh;
+  min-height: 550px;
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* ==========================================
+   10. Sidebar Component Styles
+   ========================================== */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.01);
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar-profile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--primary), #a855f7);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 16px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+}
+
+.user-details {
+  overflow: hidden;
+}
+
+.user-details h3 {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.user-details p {
+  font-size: 12px;
+  color: var(--text-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.btn-logout-icon {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-logout-icon:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--error);
+}
+
+.sidebar-actions {
+  padding: 20px;
+}
+
+.sidebar-controls {
+  padding: 0 20px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px 10px 36px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sort-wrapper {
+  width: 100%;
+}
+
+.sort-select {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0, 0, 0, 0.02);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sort-select:focus {
+  border-color: var(--primary);
+}
+
+.notes-list {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.empty-notes-list {
+  text-align: center;
+  padding: 40px 10px;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+/* ==========================================
+   11. Note Card Listing Component
+   ========================================== */
+.note-card {
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+
+.note-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.note-card:focus-visible {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+}
+
+.note-card.active {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: var(--primary);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.05);
+}
+
+.note-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.note-card-preview {
+  font-size: 13px;
+  color: var(--text-light);
+  line-height: 1.4;
+  margin-bottom: 12px;
+  display: -webkit-box;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.note-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-light);
+}
+
+.date-icon {
+  opacity: 0.7;
+}
+
+/* ==========================================
+   12. Editor & Empty Panel Styles
+   ========================================== */
+.editor-panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.01);
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.editor-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 1px solid var(--border);
+}
+
+.editor-header h2 {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.btn-close-icon {
+  background: none;
+  border: none;
+  color: var(--text-light);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-close-icon:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: var(--text);
+}
+
+.editor-panel .error-message {
+  margin: 16px 30px 0 30px;
+}
+
+.editor-panel .success-message {
+  background: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  margin: 16px 30px 0 30px;
+  text-align: left;
+}
+
+.editor-form {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 30px;
+  overflow: hidden;
+}
+
+.form-group {
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.editor-title-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  font-family: var(--font);
+  padding: 8px 0;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.editor-title-input:focus {
+  border-bottom-color: var(--border);
+}
+
+.editor-content-textarea {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text);
+  outline: none;
+  font-family: var(--font);
+  resize: none;
+  padding: 8px 0;
+}
+
+.editor-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+.char-count {
+  font-size: 12px;
+  color: var(--text-light);
+}
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.btn-delete {
+  background: none;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+  color: var(--error);
+  padding: 8px 16px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.08);
+}
+
+.btn-cancel-link {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.btn-save {
+  padding: 8px 16px !important;
+  font-size: 14px !important;
+  border-radius: 8px !important;
+  width: auto !important;
+}
+
+/* Empty State Styling */
+.empty-editor-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px;
+  text-align: center;
+  color: var(--text-light);
+}
+
+.empty-icon {
+  margin-bottom: 20px;
+  color: var(--primary);
+  opacity: 0.6;
+  animation: float 4s ease-in-out infinite;
+}
+
+.empty-editor-panel h2 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.empty-editor-panel p {
+  font-size: 14px;
+  max-width: 340px;
+  line-height: 1.5;
+}
+
+/* ==========================================
+   13. Layout Animations
+   ========================================== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* ==========================================
+   14. Responsive Layout & Mobile view toggles
+   ========================================== */
+@media (max-width: 768px) {
+  #root {
+    padding: 10px;
+  }
+  
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+    height: 90vh;
+  }
+
+  /* When an active note is open or creating: hide sidebar, show editor */
+  .dashboard-layout.has-active-note .sidebar {
+    display: none;
+  }
+
+  .dashboard-layout.has-active-note .editor-panel {
+    display: flex;
+  }
+
+  /* When NO active note is open: show sidebar, hide editor */
+  .dashboard-layout:not(.has-active-note) .sidebar {
+    display: flex;
+  }
+
+  .dashboard-layout:not(.has-active-note) .editor-panel {
+    display: none;
+  }
+
+  .editor-header {
+    padding: 16px 20px;
+  }
+
+  .editor-form {
+    padding: 16px 20px;
+  }
+
+  .editor-panel .error-message,
+  .editor-panel .success-message {
+    margin: 16px 20px 0 20px;
+  }
+}
